@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Fight - Rimon Sera</title>
+<style>
+body{margin:0;background:#0f0f1a;color:white;font-family:sans-serif;text-align:center;overflow:hidden}
+h1{margin-top:20px;color:#00ffcc}
+.arena{position:relative;width:100%;height:350px;margin-top:20px;background:linear-gradient(#222, #111);border-top:3px solid #00ffcc;border-bottom:3px solid #00ffcc;overflow:hidden}
+.robot{position:absolute;bottom:20px;font-size:110px;transition:all 0.1s}
+#r1{left:10px;animation:walk1 3s forwards}
+#r2{right:10px;transform:scaleX(-1);animation:walk2 3s forwards}
+@keyframes walk1{0%{left:10px}50%{left:180px;transform:rotate(-5deg)}100%{left:330px;transform:rotate(0deg)}}
+@keyframes walk2{0%{right:10px}50%{right:180px}100%{right:330px}}
+.punch{animation:punch 0.5s infinite alternate !important}
+@keyframes punch{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.bubble{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:white;color:black;padding:15px 20px;border-radius:20px;font-size:24px;font-weight:bold;display:none}
+button{background:#00ffcc;border:none;padding:15px 30px;font-size:20px;border-radius:50px;margin-top:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🤖 ROBOT FIGHT 🤖</h1>
+<div class="arena">
+<div class="bubble" id="bubble">রিমন সেরা! রিমন সেরা! 🏆</div>
+<div class="robot" id="r1">🤖</div>
+<div class="robot" id="r2">🦾</div>
+</div>
+<p id="status">দুইজন রোবট পা ফেলে ফেলে এগিয়ে আসছে...</p>
+<button onclick="fight()">⚔️ ফাইট শুরু করো</button>
+<script>
+function fight(){
+document.getElementById('status').innerText="ফাইটিং চলছে... 💥💥";
+document.getElementById('r1').classList.add('punch');
+document.getElementById('r2').classList.add('punch');
+setTimeout(()=>{
+document.getElementById('r2').style.opacity='0.3';
+document.getElementById('r2').style.transform='scaleX(-1) rotate(90deg)';
+document.getElementById('bubble').style.display='block';
+document.getElementById('status').innerText="নীল রোবট জিতে গেছে!";
+},2000);
+}
+</script>
+</body>
+</html>
